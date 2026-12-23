@@ -1,0 +1,5 @@
+out/
+*.class
+note-nest.jar
+flake.nix
+flake.lock
