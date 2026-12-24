@@ -2,7 +2,7 @@
 
 # 📝 Note-nest
 
-**Text Editor Core** — word counts, find, diffs, autocorrect & bracket matching as data-structure exercises.
+**Text Editor Core** — word counts, find, autocorrect & bracket matching as data-structure exercises.
 
 [![Java](https://img.shields.io/badge/Java-11%20(source)%20·%2021%20(runtime)-ED8B00?logo=java&logoColor=white)]()
 [![Milestones](https://img.shields.io/badge/milestones-6_/_6-brightgreen)]()
@@ -58,6 +58,7 @@ java -cp out TestSuite      # tests
 
 # package
 jar cf note-nest.jar -C out .
+```
 
 📁 Structure
 src/

@@ -14,6 +14,10 @@ public final class TestSuite {
 
     private static String s(int[] a) { return Arrays.toString(a); }
 
+    public static void main(String[] args) {   // lets Java start this class directly
+        System.exit(run() ? 0 : 1);            // exit code 0 = passed, 1 = failed
+    }
+
     public static boolean run() {
         passed = failed = 0;
         int[] ids = {7, 3, 7, 1, 3, 7, 2};
@@ -49,6 +53,9 @@ public final class TestSuite {
         check("brackets ok", true, Brackets.balanced("{[()]}"));
         check("brackets empty", true, Brackets.balanced(""));
         check("brackets closer", "[0]", s(Brackets.unmatched(")")));
+        check("brackets recovery", "[20, 22]", s(Brackets.unmatched("if (a[i] > b) { x = (y]; }")));
+        check("brackets deque", false, Brackets.balancedDeque("(y]"));
+        check("brackets deque ok", true, Brackets.balancedDeque("{[()]}"));
 
         Document d = new Document("a b a\nc\n\nd e\n");
         check("doc paragraphs", "[4, 2]", s(d.paragraphs));
@@ -71,18 +78,18 @@ public final class TestSuite {
                 words[i] = g.next(300);
                 ends[i] = (i == 0 ? 0 : ends[i - 1]) + 1 + g.next(80);
             }
-            long[] p = ParagraphCounts.prefix(words);
+            long[] sumF = new long[1];
+            long[] p = ParagraphCounts.prefix(words, sumF);   // counts the build
             long[] sumB = new long[1], findB = new long[1], findF = new long[1], lineB = new long[1], lineF = new long[1];
             for (int q = 0; q < n; q++) {   // n random queries
                 int a = g.next(n), b = g.next(n), l = Math.min(a, b), r = Math.max(a, b);
-                check("sum agrees", ParagraphCounts.bruteQuery(words, l, r, sumB), ParagraphCounts.query(p, l, r));
+                check("sum agrees", ParagraphCounts.bruteQuery(words, l, r, sumB), ParagraphCounts.query(p, l, r, sumF));
                 long k = 1 + g.next((int) ends[n - 1]);
                 check("line agrees", LineIndex.bruteLineOf(ends, k, lineB), LineIndex.lineOf(ends, k, lineF));
             }
             String text = "a".repeat(n), term = "a".repeat(50) + "b";   // worst case for brute force
             check("find agrees", TextSearch.bruteCount(text, term, findB), TextSearch.count(text, term, findF));
-            // fast sums: n additions to build + one subtraction per query
-            System.out.println(n + " | " + sumB[0] + "/" + 2 * n + " | " + findB[0] + "/" + findF[0]
+            System.out.println(n + " | " + sumB[0] + "/" + sumF[0] + " | " + findB[0] + "/" + findF[0]
                     + " | " + lineB[0] + "/" + lineF[0]);
         }
     }

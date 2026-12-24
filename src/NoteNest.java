@@ -59,7 +59,7 @@ public final class NoteNest {
             case "1": {
                 int[] r = WordStats.top(doc.wordIds);
                 System.out.println(r[0] < 0 ? "No words." :
-                        "Most frequent: " + doc.words[r[0]] + " (count " + r[1] + "), distinct " + r[2]);
+                        "most frequent=" + doc.words[r[0]] + " (count " + r[1] + "), distinct=" + r[2]);
                 break;
             }
             case "2": {
