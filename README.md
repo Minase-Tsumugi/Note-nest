@@ -60,7 +60,9 @@ java -cp out TestSuite      # tests
 jar cf note-nest.jar -C out .
 ```
 
-📁 Structure
+## 📁 Structure
+
+```
 src/
 ├── NoteNest.java             # entry point
 ├── core/
@@ -75,7 +77,8 @@ src/
     └── Generator.java        # LCG
 test/
 └── TestSuite.java
-
-
-Releases
 ```
+
+## ⚠️ Limitations
+
+"Jump to offset" counts Java `char`s, so one emoji counts as two positions.
