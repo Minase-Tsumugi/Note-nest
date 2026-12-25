@@ -84,7 +84,8 @@ public final class TestSuite {
             for (int q = 0; q < n; q++) {   // n random queries
                 int a = g.next(n), b = g.next(n), l = Math.min(a, b), r = Math.max(a, b);
                 check("sum agrees", ParagraphCounts.bruteQuery(words, l, r, sumB), ParagraphCounts.query(p, l, r, sumF));
-                long k = 1 + g.next((int) ends[n - 1]);
+                long high = g.next(32768), low = g.next(32768);   // next() gives 15 bits at most
+                long k = 1 + (high * 32768 + low) % ends[n - 1]; // offset anywhere in the file
                 check("line agrees", LineIndex.bruteLineOf(ends, k, lineB), LineIndex.lineOf(ends, k, lineF));
             }
             String text = "a".repeat(n), term = "a".repeat(50) + "b";   // worst case for brute force
