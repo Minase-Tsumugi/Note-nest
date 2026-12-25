@@ -18,7 +18,7 @@ public final class NoteNest {
             System.out.println("\n1 Top word  2 Autocorrect  3 Paragraph words  4 Find all"
                     + "\n5 Jump to offset  6 Brackets  7 Open another file  0 Exit");
             String choice = ask("Choose: ");
-            if (choice == null || choice.equals("0")) return;
+            if (choice == null || choice.strip().equals("0")) return;
             run(choice);
         }
     }
